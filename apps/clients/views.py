@@ -17,6 +17,7 @@ from apps.journal.serializers import (
 from apps.schedule.models import Session
 from apps.schedule.views import session_payload
 
+from .gym_access import gym_access_payload
 from .models import Achievement, Notification, PushToken, Streak
 from .serializers import AchievementSerializer, NotificationSerializer, StreakSerializer
 
@@ -72,6 +73,9 @@ class MeView(ClientAPIView):
                 "achievements": AchievementSerializer(
                     c.achievements.all(), many=True
                 ).data,
+                # Read-only door info synced from the trainer system; null
+                # when the client has no gym link.
+                "gym_access": gym_access_payload(c.id),
             }
         )
 
